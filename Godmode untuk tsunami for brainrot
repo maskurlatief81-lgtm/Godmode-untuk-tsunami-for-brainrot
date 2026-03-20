@@ -1,0 +1,49 @@
+-- =============================================
+-- DELTA GODMODE CUSTOM - Escape Tsunami For Brainrots
+-- Dibuat sendiri oleh kamu (2026 version)
+-- =============================================
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+
+local player = Players.LocalPlayer
+
+-- Fungsi utama Godmode
+local function applyGodmode(character)
+    if not character then return end
+    
+    local humanoid = character:WaitForChild("Humanoid", 3)
+    if humanoid then
+        humanoid.MaxHealth = math.huge          -- Health jadi tak terbatas
+        humanoid.Health = math.huge
+        humanoid.PlatformStand = false          -- Biar ga jatuh aneh
+        print("✅ Godmode AKTIF buat " .. player.Name)
+    end
+end
+
+-- Apply pas character spawn (penting!)
+if player.Character then
+    applyGodmode(player.Character)
+end
+player.CharacterAdded:Connect(applyGodmode)
+
+-- Loop heal super cepat (tiap frame)
+RunService.Heartbeat:Connect(function()
+    local char = player.Character
+    if char and char:FindFirstChild("Humanoid") then
+        local hum = char.Humanoid
+        if hum.Health < hum.MaxHealth then
+            hum.Health = hum.MaxHealth
+        end
+    end
+end)
+
+-- Bonus kecil: Auto reset kalau mati (kadang tsunami glitch)
+player.CharacterRemoving:Connect(function()
+    wait(0.5)
+    if player.Character then
+        applyGodmode(player.Character)
+    end
+end)
+
+print("🚀 Script Godmode custom kamu udah jalan! Jangan spam terlalu kenceng
